@@ -1,10 +1,16 @@
+#!/usr/bin/env python3
 from itertools import accumulate
 
-DAYS = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelveth".split()
-VERSES = [
+
+def combine_gifts(old, new):
+    return f"{new}\n  {old}"
+
+
+days = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelveth"]
+gifts_list = [
     "A partridge in a pear tree",
     "Two turtle doves, and",
-    "Three french hens",
+    "Three French hens",
     "Four calling birds",
     "Five golden rings",
     "Six geese a-laying",
@@ -15,7 +21,6 @@ VERSES = [
     "Eleven pipers piping",
     "Twelve drummers drumming",
 ]
-for day, verse in zip(DAYS, accumulate(VERSES, lambda a, b: f"{b}\n  {a}")):
-    print(f"On the {day} day of Christmas, my true love sent to me")
-    print(f"  {verse}")
-    print()
+
+for day, gifts in zip(days, accumulate(gifts_list, combine_gifts)):
+    print(f"On the {day} day of Christmas, my true love sent to me\n  {gifts}\n")
