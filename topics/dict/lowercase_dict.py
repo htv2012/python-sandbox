@@ -10,7 +10,7 @@ class LowerCaseDict(collections.MutableMapping):
         self.map = {}
 
     def __repr__(self):
-        kv = ", ".join(["{0}:{1}".format(k, v) for k, v in self.map.items()])
+        kv = ", ".join([f"{k}:{v}" for k, v in self.map.items()])
         return "<LowerCaseDict {" + kv + "} >"
 
     # === Implement the ABC ===

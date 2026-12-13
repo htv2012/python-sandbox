@@ -1,9 +1,10 @@
-from collections import MutableMapping
+#!/usr/bin/env python3
+from collections.abc import MutableMapping
 
 
 class CaseInsensitiveDict(MutableMapping):
     def __init__(self, *args, **kwargs):
-        self._dict = dict()
+        self._dict = {}
         for k, v in args:
             self._dict[k.lower()] = v
         for k, v in kwargs.items():
@@ -24,7 +25,6 @@ class CaseInsensitiveDict(MutableMapping):
 
     def __delitem__(self, key):
         del self._dict[key]
-        pass
 
 
 d = CaseInsensitiveDict(("Karen", 89), ("Norine", 93), Jake=95, Anna=96)

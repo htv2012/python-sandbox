@@ -13,13 +13,13 @@ class ChangeTrackerDict(collections.abc.MutableMapping):
     def __delitem__(self, key):
         prev_value = self._data.get(key, MISSING)
         del self._data[key]
-        self._ledger.append(dict(action="del", key=key, prev_value=prev_value))
+        self._ledger.append({"action": "del", "key": key, "prev_value": prev_value})
 
     def __setitem__(self, key, value):
         prev_value = self._data.get(key, MISSING)
         self._data[key] = value
         self._ledger.append(
-            dict(action="set", key=key, prev_value=prev_value, value=value)
+            {"action": "set", "key": key, "prev_value": prev_value, "value": value}
         )
 
     @classmethod

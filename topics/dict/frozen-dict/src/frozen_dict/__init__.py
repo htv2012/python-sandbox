@@ -1,11 +1,11 @@
 import collections.abc
 import reprlib
-from typing import Iterable, Optional
+from collections.abc import Iterable
 
 
 class frozendict(collections.abc.Mapping):
-    def __init__(self, iterable: Optional[Iterable] = None, **kwargs):
-        raw = dict(iterable or tuple()) or dict(**kwargs)
+    def __init__(self, iterable: Iterable | None = None, **kwargs):
+        raw = dict(iterable or ()) or dict(**kwargs)
         self.__data = raw
 
     def __getitem__(self, key):

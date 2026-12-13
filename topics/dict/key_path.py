@@ -5,7 +5,6 @@ get the value
 """
 
 import json
-from typing import Union
 
 
 def get_value(dict_object, key_path, separator="."):
@@ -18,12 +17,12 @@ def get_value(dict_object, key_path, separator="."):
             try:
                 key = int(key)
             except ValueError:
-                raise ValueError("Invalid key: {}".format(key))
+                raise ValueError(f"Invalid key: {key}")
         value = value[key]
     return value
 
 
-def try_path(json_object: dict, key_path: Union[tuple, str]):
+def try_path(json_object: dict, key_path: tuple | str):
     result = get_value(json_object, key_path)
     print(f"\n# {key_path=}\n{result}")
 

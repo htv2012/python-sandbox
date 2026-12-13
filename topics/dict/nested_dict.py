@@ -32,8 +32,8 @@ class NestedDict(collections.abc.Mapping):
         return len(self.__dict__)
 
     def __repr__(self):
-        kv = ", ".join("{}={!r}".format(k, v) for k, v in list(self.items()))
-        result = "{}({})".format(self.__class__.__name__, kv)
+        kv = ", ".join(f"{k}={v!r}" for k, v in list(self.items()))
+        result = f"{self.__class__.__name__}({kv})"
         return result
 
 
@@ -50,7 +50,7 @@ def main():
     # Access using loop
     print("---")
     for k, v in list(person.phone.items()):
-        print("{}: {}".format(k, v))
+        print(f"{k}: {v}")
 
     # Access using slash (__truediv__)
     print("---")

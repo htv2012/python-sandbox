@@ -1,5 +1,4 @@
 import pytest
-
 from frozen_dict import frozendict
 
 # dut: dictionary under test

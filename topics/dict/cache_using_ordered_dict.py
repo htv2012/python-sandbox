@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """
 Created on Fri Dec 11 16:33:08 2015
 
@@ -10,11 +10,11 @@ from collections import OrderedDict
 
 class Cache(OrderedDict):
     def __init__(self, size=100, *args, **kwargs):
-        super(Cache, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.size = size
 
     def __setitem__(self, key, value):
-        super(Cache, self).__setitem__(key, value)
+        super().__setitem__(key, value)
         if len(self) > self.size:
             self.popitem(last=False)
 

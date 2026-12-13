@@ -4,7 +4,7 @@ import reprlib
 
 
 class DotKeyDict(collections.abc.MutableMapping):
-    def __init__(self, raw: dict = None, separator="."):
+    def __init__(self, raw: dict | None = None, separator="."):
         self.raw = raw or {}
         self.separator = separator
 
@@ -28,8 +28,8 @@ class DotKeyDict(collections.abc.MutableMapping):
         keys = key.split(self.separator)
         leaf_key = keys.pop()
         node = self.raw
-        for key in keys:
-            node = node.setdefault(key, {})
+        for subkey in keys:
+            node = node.setdefault(subkey, {})
         node[leaf_key] = value
 
     def __delitem__(self, key):

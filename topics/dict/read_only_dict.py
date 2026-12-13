@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-#!/usr/bin/env python3
 """Return a read-only dict."""
 
 from types import MappingProxyType
@@ -56,7 +55,7 @@ if __name__ == "__main__":
 """Demo a read-only dictionary."""
 
 # mydict is a real dictionary, rodict is a proxy, a read-only dict
-mydict = dict(a=1, b=2, c=3)
+mydict = {"a": 1, "b": 2, "c": 3}
 rodict = MappingProxyType(mydict)
 
 # It acts like a real dictionary

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Sort a list of dictionaries based on a common key."""
 
 from operator import itemgetter
@@ -15,9 +15,9 @@ def custom_getter(key):
 def main():
     """Entry"""
     users = [
-        dict(uid=502, first="Tate", last="Chandler"),
-        dict(uid=501, first="John", last="Kimball"),
-        dict(uid=503, first="Alice", last="Thompson"),
+        {"uid": 502, "first": "Tate", "last": "Chandler"},
+        {"uid": 503, "first": "John", "last": "Kimball"},
+        {"uid": 504, "first": "Alice", "last": "Thompson"},
     ]
 
     print("\n# Original list:")
